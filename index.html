@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wayne Ching | Graphic Designer & Social Media Manager</title>
+  <meta name="description" content="Wayne Ching designs social graphics, ad creatives, print and short-form video for brands in the US, Europe and the Philippines. Remote from Manila, available any hour.">
+  <meta name="theme-color" content="#F7F1E6">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script>
+    // Flag motion early so the headline can wait for its entrance; un-flag after 3s if scripts never load.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { document.documentElement.classList.add('motion-ready'); }, 3000);
+    }
+  </script>
+
+  <!-- Analytics: Google Analytics 4 + Microsoft Clarity. Off on local previews. -->
+  <script>
+    (function () {
+      var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (local) return;
+      var ref = new URLSearchParams(location.search).get('ref');
+
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-8253JTB5NG';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-8253JTB5NG');
+      if (ref) gtag('event', 'opened_from_application', { ref: ref });
+
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', 'zpfgtypzyz');
+      if (ref) clarity('set', 'ref', ref);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Wayne Ching, back to top"><span class="nav__name" translate="no">wayne<span>.</span>ching</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--small btn--primary" href="mailto:wchingatwork@gmail.com">Email me</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <h1 class="hero__title">I make the post your competitor <button class="snap" type="button" aria-describedby="snap-hint">screenshots</button>.</h1>
+        <p class="hero__lede"><strong>Graphic designer and social media manager.</strong> I make social graphics, ad creatives, print and short-form video for brands in the US, Europe and the Philippines. Remote from Manila, awake whenever you are.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">See the work</a>
+          <a class="btn btn--ghost" href="mailto:wchingatwork@gmail.com">wchingatwork@gmail.com</a>
+        </div>
+        <p class="status"><span class="status__dot" aria-hidden="true"></span>Available now. Any of the 24 hours, you pick.</p>
+        <p class="visually-hidden" id="snap-hint">Go on, click it.</p>
+      </div>
+
+      <div class="hero__panel" aria-label="A few pieces of my work">
+        <figure class="hex hex--lg" data-depth="18"><img src="assets/work/chair_soga-sm.webp" alt="Office chair ad with bold type-led layout" width="640" height="640" fetchpriority="high"></figure>
+        <figure class="hex hex--md" data-depth="30"><img src="assets/work/pk_pikachu-sm.webp" alt="Max x Pokémon collaboration graphic featuring Pikachu" width="640" height="640"></figure>
+        <figure class="hex hex--sm" data-depth="42"><img src="assets/work/gp_b1g1_backpack-sm.webp" alt="Valentine’s Buy 1 Get 1 backpack ad" width="640" height="640"></figure>
+        <p class="sticker" aria-hidden="true">Open<br><strong>24/7</strong><br>yes, really</p>
+      </div>
+    </section>
+
+    <!-- WORKED WITH -->
+    <section class="brands" aria-labelledby="brands-title">
+      <h2 class="brands__title" id="brands-title">Brands I’ve made look good</h2>
+      <div class="marquee"><ul class="brands__list" translate="no">
+        <li>Gentleprince</li>
+        <li>Verimax Corp.</li>
+        <li>Loctek Ergonomic</li>
+        <li>Global Electric Transportation</li>
+        <li>Courier</li>
+      </ul></div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers" aria-label="The short version">
+      <p class="numbers__line"><b>3+</b> years designing and marketing. Led a team of <b>5</b> at Loctek, running <b>~120</b> creator partnerships a month. Freelancing for clients in the <b class="numbers__plain">US and Europe</b>. Available <b>24</b> hours a day; you pick which ones.</p>
+    </section>
+
+    <!-- THE REVEAL -->
+    <section class="reveal" id="about" aria-labelledby="reveal-title">
+      <div class="reveal__stage">
+        <div class="reveal__intro">
+          <h2 class="reveal__title" id="reveal-title">Plot twist: it’s one guy.</h2>
+        </div>
+
+        <svg class="reveal__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <figure class="reveal__portrait">
+          <div class="hex hex--portrait"><img src="assets/headshot.webp" alt="Wayne Ching" width="547" height="547"></div>
+          <figcaption>Wayne Ching<span>Manila, GMT+8</span></figcaption>
+        </figure>
+
+        <div class="reveal__clusters"></div>
+
+        <svg class="reveal__capsule" aria-hidden="true"><rect pathLength="1"></rect></svg>
+        <p class="reveal__outro" aria-hidden="true">That’s the whole team. It’s just me.</p>
+
+        <nav class="reveal__tabs" aria-label="Jump to an about section"></nav>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Six projects. Zero stock-photo handshakes.</h2>
+        <p class="section-head__note">Click any project to see every piece.</p>
+      </div>
+      <ul class="work__grid"></ul>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <h2 id="process-title">From “can you make this pop?” to files you can actually use.</h2>
+      </div>
+      <div class="process__line" aria-hidden="true"><span class="process__fill"></span><i></i><i></i><i></i><i></i></div>
+      <ol class="process__steps">
+        <li>
+          <h3>Brief</h3>
+          <p>You tell me the goal, the audience and the deadline. I ask the annoying questions now, so nobody has to later.</p>
+        </li>
+        <li>
+          <h3>Draft</h3>
+          <p>First concepts built around one clear idea. I work your hours, so drafts land while you’re still at your desk.</p>
+        </li>
+        <li>
+          <h3>Revise</h3>
+          <p>Feedback in, fixes out. Quick turnarounds, no drama, no “final_final_v7”.</p>
+        </li>
+        <li>
+          <h3>Deliver</h3>
+          <p>Files named, organized and sized for every platform, plus templates so the next post is half done.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="contact__title" id="contact-title">Got a brief? I’ve got hours. <span>All 24 of them.</span></h2>
+      <div class="contact__actions">
+        <a class="btn btn--light" href="mailto:wchingatwork@gmail.com">wchingatwork@gmail.com</a>
+        <button class="btn btn--outline-light copy" type="button" data-copy="wchingatwork@gmail.com">Copy email</button>
+      </div>
+      <p class="contact__more">More work on <a href="https://www.behance.net/unlichaynewings" target="_blank" rel="noopener">Behance</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Wayne Ching</p>
+    <p>Made in Manila, GMT+8. Replies faster than your group chat.</p>
+  </footer>
+
+  <!-- PROJECT LIGHTBOX -->
+  <dialog class="lightbox" aria-labelledby="lb-title">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="lightbox__media">
+        <img class="lightbox__img" src="data:," alt="">
+        <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="lightbox__info">
+        <h2 class="lightbox__title" id="lb-title"></h2>
+        <p class="lightbox__tag"></p>
+        <p class="lightbox__text"></p>
+        <p class="lightbox__count" aria-live="polite"></p>
+        <div class="lightbox__thumbs"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cursor" aria-hidden="true"><span>View</span></div>
+  <div class="flash" aria-hidden="true"></div>
+  <p class="toast" role="status" aria-live="polite"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="main.js?v=7" defer></script>
+</body>
+</html>
