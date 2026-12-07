@@ -189,8 +189,10 @@
       text: 'A Valentine’s sale for Gentleprince built on one shared look, plus the product pubmats that ran alongside it.',
       items: [['gp_b1g1_backpack', 'Buy 1 Get 1 backpack ad'], ['gp_b1g1_laptop', 'Buy 1 Get 1 laptop bag ad'], ['gp_backpack', 'Backpack product pubmat'], ['gp_safe', 'Safe product pubmat'], ['gp_chemistry', 'Chemistry product pubmat']] },
     { wide: true, tag: 'Motion', title: 'Max x Pokémon videos',
-      text: 'Short vertical launch clips for the same collab. “Gotta staple ’em all” was right there, so I took it. Stills here, the full videos are on Behance.',
-      link: ['https://www.behance.net/gallery/225317223/Pokemon-x-Max-videos', 'Watch the videos on Behance'],
+      text: 'Short launch clips for the same collab. “Gotta staple ’em all” was right there, so I took it. Press play, or watch them on Behance.',
+      link: ['https://www.behance.net/gallery/225317223/Pokemon-x-Max-videos', 'Watch on Behance'],
+      // Behance's own player (Adobe). Clip 1 on Behance is left out: it has a stock-site watermark.
+      videos: ['T36aVc3CGIQ', '-SABEuaF8AS', 'IQshRxS543G', 'CztGziu5ATa'],
       items: [['motion4', 'Gotta staple ’em all clip still'], ['motion2', 'Pikachu stapler set on red, clip still'], ['motion3', 'Pixel town transition, clip still']] },
     { wide: true, tag: 'Print ad', title: 'Max comic ad',
       text: 'A pop-art comic page for the MAX HD-50R stapler. The reports exploded. The stapler saved the day.',
@@ -200,7 +202,10 @@
       items: [['cyberpulse', 'Cyberpulse magazine cover']] },
   ];
 
-  const pieces = p => `${p.items.length} ${p.items.length === 1 ? 'piece' : 'pieces'}`;
+  const pieces = p => p.videos
+    ? `${p.videos.length} clips`
+    : `${p.items.length} ${p.items.length === 1 ? 'piece' : 'pieces'}`;
+  const PLAYER = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%230D1020`;
   const ARROW = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const grid = document.querySelector('.work__grid');
   projects.forEach((p, i) => {
@@ -216,7 +221,7 @@
           <span class="card__text">${p.text.split('. ')[0]}.</span>
           <span class="card__foot">
             <span class="card__meta">${p.tag} &middot; ${pieces(p)}</span>
-            <span class="card__cta">${p.link ? 'See stills + videos' : 'Open project'}${ARROW}</span>
+            <span class="card__cta">${p.videos ? 'Play the clips' : 'Open project'}${ARROW}</span>
           </span>
         </span>
       </button>`;
@@ -227,15 +232,22 @@
   const lb = document.querySelector('.lightbox');
   const lbImg = lb.querySelector('.lightbox__img');
   const lbThumbs = lb.querySelector('.lightbox__thumbs');
+  const lbVideo = lb.querySelector('.lightbox__video');
   let cur = 0, idx = 0, opener = null;
 
   function show(n) {
-    const items = projects[cur].items;
-    idx = (n + items.length) % items.length;
-    const [f, alt] = items[idx];
-    lbImg.src = W + f + '.webp';
-    lbImg.alt = alt;
-    lb.querySelector('.lightbox__count').textContent = `${idx + 1} of ${items.length}`;
+    const p = projects[cur];
+    const total = p.videos ? p.videos.length : p.items.length;
+    idx = (n + total) % total;
+    if (p.videos) {
+      lbVideo.src = PLAYER(p.videos[idx]);
+      lbVideo.title = `${p.title}, clip ${idx + 1} of ${total}`;
+    } else {
+      const [f, alt] = p.items[idx];
+      lbImg.src = W + f + '.webp';
+      lbImg.alt = alt;
+    }
+    lb.querySelector('.lightbox__count').textContent = `${p.videos ? 'Clip ' : ''}${idx + 1} of ${total}`;
     [...lbThumbs.children].forEach((b, k) => b.setAttribute('aria-current', k === idx ? 'true' : 'false'));
   }
   function openProject(i, from) {
@@ -250,10 +262,22 @@
       lbLink.href = p.link[0];
       lbLink.querySelector('span').textContent = p.link[1];
     }
-    const many = p.items.length > 1;
+    lb.classList.toggle('is-video', !!p.videos);
+    lbImg.hidden = !!p.videos;
+    lbVideo.hidden = !p.videos;
+    const many = (p.videos || p.items).length > 1;
     lb.querySelectorAll('.lightbox__nav').forEach(b => { b.hidden = !many; });
     lbThumbs.innerHTML = '';
-    if (many) p.items.forEach(([f, alt], k) => {
+    if (p.videos) p.videos.forEach((id, k) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'is-num';
+      b.textContent = k + 1;
+      b.setAttribute('aria-label', `Play clip ${k + 1}`);
+      b.addEventListener('click', () => show(k));
+      lbThumbs.appendChild(b);
+    });
+    else if (many) p.items.forEach(([f, alt], k) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.setAttribute('aria-label', `Show image ${k + 1}: ${alt}`);
@@ -272,7 +296,11 @@
     if (e.key === 'ArrowRight') show(idx + 1);
     if (e.key === 'ArrowLeft') show(idx - 1);
   });
-  lb.addEventListener('close', () => { if (opener) opener.focus(); });
+  lb.addEventListener('close', () => {
+    // Stop any playing clip when the window closes.
+    if (!lbVideo.hidden) lbVideo.src = 'about:blank';
+    if (opener) opener.focus();
+  });
 
   /* ---------- Copy email ---------- */
   document.querySelectorAll('.copy').forEach(btn => {

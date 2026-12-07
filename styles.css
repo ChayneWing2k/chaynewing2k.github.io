@@ -396,6 +396,9 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   background: var(--ink);
 }
 .lightbox__img { max-width: 100%; max-height: calc(92vh - 56px); width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+.lightbox__video { display: block; width: min(100%, calc(92vh - 56px)); aspect-ratio: 1 / 1; border: 0; border-radius: 8px; background: #000; }
+.lightbox__video[hidden], .lightbox__img[hidden] { display: none; }
+.lightbox.is-video .lightbox__media { padding-inline: 76px; }
 .lightbox__nav {
   position: absolute; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center;
@@ -420,6 +423,9 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   overflow: hidden; cursor: pointer; background: var(--cream-2);
 }
 .lightbox__thumbs button[aria-current="true"] { border-color: var(--orange); }
+.lightbox__thumbs button.is-num { width: 48px; height: 48px; font: 700 1rem/1 var(--display); color: var(--text); }
+.lightbox__thumbs button.is-num:hover { background: var(--cream); border-color: var(--line); }
+.lightbox__thumbs button.is-num[aria-current="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .lightbox__thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .lightbox__close {
   position: absolute; top: 12px; right: 12px; z-index: 2;
@@ -512,6 +518,10 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   .lightbox__inner { grid-template-columns: 1fr; overflow: auto; }
   .lightbox__media { min-height: 0; height: 58vh; }
   .lightbox__img { max-height: calc(58vh - 56px); }
+  .lightbox__video { width: min(100%, 58vh); }
+  /* Phones: the clip fills the width; the numbered buttons below switch clips. */
+  .lightbox.is-video .lightbox__media { height: auto; padding: 64px 16px 16px; }
+  .lightbox.is-video .lightbox__nav { display: none; }
   .lightbox__info { padding: 24px 22px 28px; overflow: visible; }
 }
 @media (max-width: 640px) {
