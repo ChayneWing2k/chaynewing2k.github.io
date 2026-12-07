@@ -189,7 +189,8 @@
       text: 'A Valentine’s sale for Gentleprince built on one shared look, plus the product pubmats that ran alongside it.',
       items: [['gp_b1g1_backpack', 'Buy 1 Get 1 backpack ad'], ['gp_b1g1_laptop', 'Buy 1 Get 1 laptop bag ad'], ['gp_backpack', 'Backpack product pubmat'], ['gp_safe', 'Safe product pubmat'], ['gp_chemistry', 'Chemistry product pubmat']] },
     { wide: true, tag: 'Motion', title: 'Max x Pokémon videos',
-      text: 'Short vertical launch clips for the same collab. “Gotta staple ’em all” was right there, so I took it. Stills shown here.',
+      text: 'Short vertical launch clips for the same collab. “Gotta staple ’em all” was right there, so I took it. Stills here, the full videos are on Behance.',
+      link: ['https://www.behance.net/gallery/225317223/Pokemon-x-Max-videos', 'Watch the videos on Behance'],
       items: [['motion4', 'Gotta staple ’em all clip still'], ['motion2', 'Pikachu stapler set on red, clip still'], ['motion3', 'Pixel town transition, clip still']] },
     { wide: true, tag: 'Print ad', title: 'Max comic ad',
       text: 'A pop-art comic page for the MAX HD-50R stapler. The reports exploded. The stapler saved the day.',
@@ -215,7 +216,7 @@
           <span class="card__text">${p.text.split('. ')[0]}.</span>
           <span class="card__foot">
             <span class="card__meta">${p.tag} &middot; ${pieces(p)}</span>
-            <span class="card__cta">Open project${ARROW}</span>
+            <span class="card__cta">${p.link ? 'See stills + videos' : 'Open project'}${ARROW}</span>
           </span>
         </span>
       </button>`;
@@ -243,6 +244,12 @@
     lb.querySelector('.lightbox__tag').textContent = `${p.tag} · ${pieces(p)}`;
     lb.querySelector('.lightbox__title').textContent = p.title;
     lb.querySelector('.lightbox__text').textContent = p.text;
+    const lbLink = lb.querySelector('.lightbox__link');
+    lbLink.hidden = !p.link;
+    if (p.link) {
+      lbLink.href = p.link[0];
+      lbLink.querySelector('span').textContent = p.link[1];
+    }
     const many = p.items.length > 1;
     lb.querySelectorAll('.lightbox__nav').forEach(b => { b.hidden = !many; });
     lbThumbs.innerHTML = '';
