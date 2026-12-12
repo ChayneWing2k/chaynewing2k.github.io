@@ -314,6 +314,45 @@
     });
   });
 
+  /* ---------- Book a call (Calendly) ---------- */
+  // The button is a normal link to Calendly; here it opens the same calendar in a pop-up instead.
+  const bookBtn = document.querySelector('.book');
+  const booking = document.querySelector('.booking');
+  if (booking.showModal) {
+    const frame = booking.querySelector('.booking__frame');
+    const ref = new URLSearchParams(location.search).get('ref');
+    const track = name => {
+      if (window.gtag) gtag('event', name, ref ? { ref } : {});
+      if (window.clarity) clarity('event', name);
+    };
+    const withSource = extra => {
+      const u = new URL(bookBtn.href);
+      u.searchParams.set('utm_source', 'portfolio');
+      if (ref) u.searchParams.set('utm_campaign', ref);
+      Object.entries(extra).forEach(([k, v]) => u.searchParams.set(k, v));
+      return u.href;
+    };
+    booking.querySelector('.booking__out').href = withSource({});
+
+    bookBtn.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      // Loaded once, so closing by accident doesn't lose a half-filled form.
+      if (!frame.src) frame.src = withSource({ embed_domain: location.hostname, embed_type: 'Inline' });
+      booking.showModal();
+      track('book_call_opened');
+    });
+    booking.querySelector('.booking__close').addEventListener('click', () => booking.close());
+    booking.addEventListener('click', e => { if (e.target === booking) booking.close(); });
+    window.addEventListener('message', e => {
+      if (e.origin !== 'https://calendly.com' || !e.data) return;
+      const { event, payload } = e.data;
+      // Calendly reports a tiny height while its own loader shows, then the real one once the calendar is drawn.
+      if (event === 'calendly.page_height' && parseInt(payload.height, 10) > 200) booking.classList.add('is-loaded');
+      if (event === 'calendly.event_scheduled') track('book_call_scheduled');
+    });
+  }
+
   /* ---------- Hero parallax ---------- */
   const panel = document.querySelector('.hero__panel');
   if (panel && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {

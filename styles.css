@@ -373,6 +373,9 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
 .btn--light:hover { background: var(--cream); }
 .btn--outline-light { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); cursor: pointer; }
 .btn--outline-light:hover { background: #fff; color: var(--ink); }
+.btn--book { background: #FFD2AE; color: var(--ink); } /* same peach as the headline's second line */
+.btn--book:hover { background: var(--cream); }
+.contact__note { margin: 18px 0 0; font-weight: 500; }
 .contact__more { margin: 28px 0 0; color: rgba(255, 255, 255, .8); }
 .contact__more a { color: #fff; font-weight: 600; }
 
@@ -434,6 +437,24 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   background: var(--ink); color: #fff;
 }
 .lightbox__close:hover { background: var(--orange); color: var(--ink); }
+
+/* Book a call pop-up */
+.booking {
+  width: min(1060px, 94vw); height: min(820px, 92vh); max-height: none; padding: 0; border: 0;
+  border-radius: var(--radius); background: #fff; color: var(--text); overflow: hidden;
+}
+.booking[open] { display: flex; flex-direction: column; }
+.booking::backdrop { background: rgba(13, 16, 32, .82); }
+.booking__bar {
+  position: relative; flex: none; display: flex; align-items: center; gap: 20px;
+  min-height: 68px; padding: 0 72px 0 24px; background: var(--cream);
+}
+.booking__title { flex: 1; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+.booking__out { font-size: .92rem; font-weight: 600; color: var(--blue); }
+.booking__body { position: relative; flex: 1; min-height: 0; }
+.booking__wait { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 24px; text-align: center; color: var(--muted); }
+.booking.is-loaded .booking__wait { display: none; }
+.booking__frame { position: relative; display: block; width: 100%; height: 100%; border: 0; }
 
 /* Screenshot gag */
 .flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 200; }
@@ -537,6 +558,9 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   .work__grid > li .card__stack img:not(:only-child) { flex-basis: 32%; width: 32%; margin: 0; }
   .card__stack { gap: 2%; padding: 6% 4%; }
   .contact { margin: 0 12px; }
+  .booking { width: 100vw; max-width: none; height: 100dvh; border-radius: 0; }
+  .booking__bar { gap: 12px; padding-left: 16px; }
+  .booking__title { font-size: 1.05rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
