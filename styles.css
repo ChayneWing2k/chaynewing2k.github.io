@@ -501,7 +501,7 @@ a { text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
   background: var(--orange); color: #fff; font: 700 .9rem/1 var(--display); letter-spacing: .04em;
   transform: scale(0); opacity: 0;
 }
-.has-cursor .card { cursor: none; }
+.has-cursor .card__media { cursor: none; }
 
 /* 7. Process line */
 .process__steps { --gap: clamp(14px, 1.6vw, 22px); gap: var(--gap); }

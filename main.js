@@ -459,17 +459,21 @@
       onEnter: batch => gsap.to(batch, { y: 0, autoAlpha: 1, duration: .8, ease, stagger: .12, overwrite: true }),
     });
 
-    // 5. "View" cursor that follows the pointer over work cards.
+    // 5. "View" cursor that follows the pointer over the project images only.
     if (finePointer) {
       const cursor = document.querySelector('.cursor');
       const cx = gsap.quickTo(cursor, 'x', { duration: .35, ease: 'power3' });
       const cy = gsap.quickTo(cursor, 'y', { duration: .35, ease: 'power3' });
       window.addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); }, { passive: true });
       root.classList.add('has-cursor');
-      document.querySelectorAll('.card').forEach(card => {
-        card.addEventListener('pointerenter', () => gsap.to(cursor, { scale: 1, autoAlpha: 1, duration: .3, ease: 'back.out(2)' }));
-        card.addEventListener('pointerleave', () => gsap.to(cursor, { scale: 0, autoAlpha: 0, duration: .2, ease: 'power2.in' }));
-        card.addEventListener('click', () => gsap.to(cursor, { scale: 0, autoAlpha: 0, duration: .15 }));
+      // Stop the running show/hide first; otherwise a quick pass lets "show" finish last and the cursor sticks.
+      let cursorTween;
+      const setCursor = vars => { if (cursorTween) cursorTween.kill(); cursorTween = gsap.to(cursor, vars); };
+      const hideCursor = () => setCursor({ scale: 0, autoAlpha: 0, duration: .2, ease: 'power2.in' });
+      document.querySelectorAll('.card__media').forEach(media => {
+        media.addEventListener('pointerenter', () => setCursor({ scale: 1, autoAlpha: 1, duration: .3, ease: 'back.out(2)' }));
+        media.addEventListener('pointerleave', hideCursor);
+        media.addEventListener('click', hideCursor);
       });
 
       // 6. Magnetic buttons: lean toward the pointer, spring back on leave.
