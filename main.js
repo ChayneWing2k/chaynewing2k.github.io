@@ -218,7 +218,7 @@
           `<img src="${W}${f}-sm.webp" alt="" loading="lazy" decoding="async">`).join('')}</span></span>
         <span class="card__body">
           <span class="card__title">${p.title}</span>
-          <span class="card__text">${p.text.split('. ')[0]}.</span>
+          <span class="card__text">${p.text.split('. ')[0].replace(/\.$/, '')}.</span>
           <span class="card__foot">
             <span class="card__meta">${p.tag} &middot; ${pieces(p)}</span>
             <span class="card__cta">${p.videos ? 'Play the clips' : 'Open project'}${ARROW}</span>
